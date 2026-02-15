@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitspire – Get Fit, Strong, &amp; Healthy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fa-solid fa-dumbbell logo-icon"></i>
+        <span>Fitspire</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="Pages/packages.html">Packages</a></li>
+      </ul>
+      <div class="nav-auth">
+        <a href="Pages/register.html" class="btn btn-outline-sm">Register</a>
+        <a href="Pages/login.html" class="btn btn-primary-sm">Login</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="hero-container">
+      <div class="hero-content" data-animate="fade-right">
+        <h1>Get Fit, Strong,<br />&amp; <span class="highlight">Healthy</span></h1>
+        <p>Build discipline, improve strength, and stay motivated with guided workouts and expert support designed for your lifestyle.</p>
+        <a href="Pages/register.html" class="btn btn-primary">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-image" data-animate="fade-left">
+        <div class="hero-img-wrapper">
+          <svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#00b4d8" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="neonBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00b4d8"/>
+                <stop offset="100%" stop-color="#4361ee"/>
+              </linearGradient>
+            </defs>
+            <circle cx="300" cy="250" r="200" fill="url(#glow1)"/>
+            <g transform="translate(180, 80)">
+              <circle cx="120" cy="50" r="35" fill="url(#neonBlue)" opacity="0.9"/>
+              <rect x="105" y="85" width="30" height="100" rx="15" fill="url(#neonBlue)" opacity="0.85"/>
+              <rect x="30" y="100" width="180" height="14" rx="7" fill="#00b4d8" opacity="0.9"/>
+              <rect x="10" y="85" width="25" height="44" rx="6" fill="#4361ee"/>
+              <rect x="205" y="85" width="25" height="44" rx="6" fill="#4361ee"/>
+              <rect x="100" y="185" width="16" height="100" rx="8" fill="url(#neonBlue)" opacity="0.8" transform="rotate(-10, 108, 185)"/>
+              <rect x="124" y="185" width="16" height="100" rx="8" fill="url(#neonBlue)" opacity="0.8" transform="rotate(10, 132, 185)"/>
+            </g>
+            <circle cx="300" cy="250" r="180" fill="none" stroke="#00b4d8" stroke-width="1" opacity="0.2"/>
+            <circle cx="300" cy="250" r="220" fill="none" stroke="#4361ee" stroke-width="0.5" opacity="0.15"/>
+            <circle cx="150" cy="150" r="4" fill="#00b4d8" opacity="0.6" class="float-dot"/>
+            <circle cx="450" cy="130" r="3" fill="#4361ee" opacity="0.5" class="float-dot"/>
+            <circle cx="480" cy="350" r="5" fill="#00b4d8" opacity="0.4" class="float-dot"/>
+            <circle cx="130" cy="380" r="3" fill="#4361ee" opacity="0.6" class="float-dot"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY CHOOSE US ========== -->
+  <section class="features" id="about">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <h2>Why Choose <span class="highlight">Us</span></h2>
+        <p>Fitness made simple and consistent.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-animate="fade-up" data-delay="100">
+          <div class="feature-icon"><i class="fa-solid fa-user-plus"></i></div>
+          <h3>Easy Registration</h3>
+          <p>Join quickly and start immediately.</p>
+        </div>
+        <div class="feature-card" data-animate="fade-up" data-delay="200">
+          <div class="feature-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+          <h3>Professional Trainers</h3>
+          <p>Guidance from experienced coaches.</p>
+        </div>
+        <div class="feature-card" data-animate="fade-up" data-delay="300">
+          <div class="feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <h3>Workout Planner</h3>
+          <p>Plan your week and stay consistent.</p>
+        </div>
+        <div class="feature-card" data-animate="fade-up" data-delay="400">
+          <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Secure Payment</h3>
+          <p>Safe and hassle-free transactions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FITNESS GOALS ========== -->
+  <section class="goals">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <h2>Train With <span class="highlight">Purpose</span></h2>
+      </div>
+      <div class="goals-grid">
+        <div class="goal-card" data-animate="fade-up" data-delay="100">
+          <div class="goal-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <h3>Weight Loss</h3>
+          <p>Burn fat efficiently</p>
+        </div>
+        <div class="goal-card" data-animate="fade-up" data-delay="200">
+          <div class="goal-icon"><i class="fa-solid fa-dumbbell"></i></div>
+          <h3>Muscle Gain</h3>
+          <p>Build lean muscle</p>
+        </div>
+        <div class="goal-card" data-animate="fade-up" data-delay="300">
+          <div class="goal-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Strength Training</h3>
+          <p>Increase power</p>
+        </div>
+        <div class="goal-card" data-animate="fade-up" data-delay="400">
+          <div class="goal-icon"><i class="fa-solid fa-person-walking"></i></div>
+          <h3>Flexibility</h3>
+          <p>Improve mobility</p>
+        </div>
+        <div class="goal-card" data-animate="fade-up" data-delay="500">
+          <div class="goal-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h3>Endurance</h3>
+          <p>Boost stamina</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATISTICS ========== -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card" data-animate="fade-up">
+          <div class="stat-number" data-target="2500" data-suffix="+">0</div>
+          <div class="stat-label">Members</div>
+        </div>
+        <div class="stat-card" data-animate="fade-up" data-delay="150">
+          <div class="stat-number" data-target="35">0</div>
+          <div class="stat-label">Trainers</div>
+        </div>
+        <div class="stat-card" data-animate="fade-up" data-delay="300">
+          <div class="stat-number" data-target="98" data-suffix="%">0</div>
+          <div class="stat-label">Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-content" data-animate="fade-up">
+        <h2>Your Progress Starts <span class="highlight">Today</span></h2>
+        <p>Small steps every day lead to big results. Start your fitness journey now.</p>
+        <div class="cta-buttons">
+          <a href="Pages/register.html" class="btn btn-primary">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="Pages/packages.html" class="btn btn-outline">View Packages</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-copy">
+      <p>&copy; 2026 Fitspire Fitness. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitspire – Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+
+  <!-- ========== DASHBOARD TOP BAR ========== -->
+  <header class="db-topbar">
+    <div class="db-topbar-left">
+      <button class="db-sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="../index.html" class="nav-logo">
+        <i class="fa-solid fa-dumbbell logo-icon"></i>
+        <span>Fitspire</span>
+      </a>
+    </div>
+    <div class="db-topbar-right">
+      <div class="db-user-info">
+        <div class="db-avatar">A</div>
+        <span class="db-user-name">Alex</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== DASHBOARD LAYOUT ========== -->
+  <div class="db-layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="db-sidebar" id="dbSidebar">
+      <nav class="db-sidebar-nav">
+        <a href="#" class="db-nav-item active" data-section="overview">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Overview</span>
+        </a>
+        <a href="#" class="db-nav-item" data-section="workout">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>Workout Plan</span>
+        </a>
+        <a href="#" class="db-nav-item" data-section="instructors">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>Instructors</span>
+        </a>
+        <a href="#" class="db-nav-item" data-section="membership">
+          <i class="fa-solid fa-id-card"></i>
+          <span>Membership</span>
+        </a>
+        <a href="#" class="db-nav-item" data-section="payment">
+          <i class="fa-solid fa-credit-card"></i>
+          <span>Payment</span>
+        </a>
+        <div class="db-nav-spacer"></div>
+        <a href="#" class="db-nav-item db-nav-logout" id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="db-main">
+
+      <!-- ============================================================
+           PANEL 1: OVERVIEW
+           ============================================================ -->
+      <section class="db-panel active" id="panel-overview">
+
+        <!-- Welcome -->
+        <div class="db-welcome" data-animate="fade-up">
+          <div class="db-welcome-text">
+            <h1>Welcome Back, <span class="highlight">Alex</span>!</h1>
+            <p>Ready to crush your fitness goals today? Here's a quick overview of your progress.</p>
+          </div>
+          <div class="db-welcome-date">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="currentDate"></span>
+          </div>
+        </div>
+
+        <!-- Weekly Progress -->
+        <div class="db-section-block" data-animate="fade-up" data-delay="100">
+          <h2 class="db-section-title"><i class="fa-solid fa-chart-line"></i> Weekly Progress</h2>
+          <div class="db-progress-card">
+            <div class="db-progress-header">
+              <span>Completion</span>
+              <span class="db-progress-percent" id="progressPercent">75%</span>
+            </div>
+            <div class="progress-bar progress-bar-lg">
+              <div class="progress-fill" id="weeklyProgressBar" style="width: 75%;"></div>
+            </div>
+            <p class="db-progress-msg" id="progressMsg">Almost there! Keep pushing — you're doing great!</p>
+          </div>
+        </div>
+
+        <!-- Status Cards -->
+        <div class="db-status-grid" data-animate="fade-up" data-delay="200">
+          <div class="db-stat-card">
+            <div class="db-stat-icon"><i class="fa-solid fa-crown"></i></div>
+            <div class="db-stat-info">
+              <h4>Membership</h4>
+              <p class="db-stat-value">Pro Plan</p>
+              <span class="db-stat-sub"><i class="fa-regular fa-clock"></i> Renew in 25 days</span>
+            </div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="db-stat-info">
+              <h4>Current Goal</h4>
+              <p class="db-stat-value">Build Lean Muscle</p>
+              <span class="db-stat-sub"><i class="fa-solid fa-fire"></i> Strength focus</span>
+            </div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-icon"><i class="fa-solid fa-dumbbell"></i></div>
+            <div class="db-stat-info">
+              <h4>Total Workouts</h4>
+              <p class="db-stat-value db-counter" data-target="48">0</p>
+              <span class="db-stat-sub"><i class="fa-solid fa-check"></i> Completed</span>
+            </div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+            <div class="db-stat-info">
+              <h4>Calories Burned</h4>
+              <p class="db-stat-value db-counter" data-target="12480">0</p>
+              <span class="db-stat-sub"><i class="fa-solid fa-arrow-trend-up"></i> This month</span>
+            </div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="db-stat-info">
+              <h4>Hours Trained</h4>
+              <p class="db-stat-value db-counter" data-target="36">0</p>
+              <span class="db-stat-sub"><i class="fa-solid fa-calendar-week"></i> This month</span>
+            </div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+            <div class="db-stat-info">
+              <h4>Avg Heart Rate</h4>
+              <p class="db-stat-value">142 <small>bpm</small></p>
+              <span class="db-stat-sub"><i class="fa-solid fa-wave-square"></i> During workout</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="db-section-block" data-animate="fade-up" data-delay="300">
+          <h2 class="db-section-title"><i class="fa-solid fa-bolt"></i> Quick Actions</h2>
+          <div class="db-actions-grid">
+            <button class="db-action-btn" data-goto="workout">
+              <i class="fa-solid fa-play"></i>
+              <span>Start Workout</span>
+            </button>
+            <button class="db-action-btn" data-goto="instructors">
+              <i class="fa-solid fa-user-plus"></i>
+              <span>Book Instructor</span>
+            </button>
+            <button class="db-action-btn" data-goto="membership">
+              <i class="fa-solid fa-arrows-rotate"></i>
+              <span>Set New Plan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Upcoming Sessions -->
+        <div class="db-section-block" data-animate="fade-up" data-delay="400">
+          <h2 class="db-section-title"><i class="fa-solid fa-calendar-check"></i> Upcoming Sessions</h2>
+          <div class="db-table-wrap">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Workout Plan</th>
+                  <th>Instructor</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><i class="fa-regular fa-calendar"></i> Feb 16, 2026</td>
+                  <td>Upper Body Strength</td>
+                  <td>Coach Marco</td>
+                  <td><button class="btn btn-outline-sm db-view-btn">View</button></td>
+                </tr>
+                <tr>
+                  <td><i class="fa-regular fa-calendar"></i> Feb 17, 2026</td>
+                  <td>HIIT Cardio Blast</td>
+                  <td>Coach Rina</td>
+                  <td><button class="btn btn-outline-sm db-view-btn">View</button></td>
+                </tr>
+                <tr>
+                  <td><i class="fa-regular fa-calendar"></i> Feb 18, 2026</td>
+                  <td>Leg Day Essentials</td>
+                  <td>Coach JD</td>
+                  <td><button class="btn btn-outline-sm db-view-btn">View</button></td>
+                </tr>
+                <tr>
+                  <td><i class="fa-regular fa-calendar"></i> Feb 19, 2026</td>
+                  <td>Core &amp; Flexibility</td>
+                  <td>Coach Aya</td>
+                  <td><button class="btn btn-outline-sm db-view-btn">View</button></td>
+                </tr>
+                <tr>
+                  <td><i class="fa-regular fa-calendar"></i> Feb 21, 2026</td>
+                  <td>Full Body Circuit</td>
+                  <td>Coach Marco</td>
+                  <td><button class="btn btn-outline-sm db-view-btn">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ============================================================
+           PANEL 2: WORKOUT PLAN
+           ============================================================ -->
+      <section class="db-panel" id="panel-workout">
+
+        <div class="db-panel-header" data-animate="fade-up">
+          <h1><i class="fa-solid fa-calendar-days"></i> Workout <span class="highlight">Plan</span></h1>
+          <p>Plan and track your weekly workouts to stay consistent and achieve your goals.</p>
+        </div>
+
+        <!-- Week Filter (top) -->
+        <div class="db-week-filter-bar" data-animate="fade-up" data-delay="100">
+          <div class="db-week-nav">
+            <button class="db-week-btn" id="prevWeek"><i class="fa-solid fa-chevron-left"></i></button>
+            <span class="db-week-label" id="weekLabel">Week 3 — February 2026</span>
+            <button class="db-week-btn" id="nextWeek"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Day Selector Buttons -->
+        <div class="db-day-selector" data-animate="fade-up" data-delay="150">
+          <button class="db-day-btn active" data-day="monday">
+            <span class="db-day-btn-short">Mon</span>
+            <span class="db-day-btn-full">Monday</span>
+          </button>
+          <button class="db-day-btn" data-day="tuesday">
+            <span class="db-day-btn-short">Tue</span>
+            <span class="db-day-btn-full">Tuesday</span>
+          </button>
+          <button class="db-day-btn" data-day="wednesday">
+            <span class="db-day-btn-short">Wed</span>
+            <span class="db-day-btn-full">Wednesday</span>
+          </button>
+          <button class="db-day-btn" data-day="thursday">
+            <span class="db-day-btn-short">Thu</span>
+            <span class="db-day-btn-full">Thursday</span>
+          </button>
+          <button class="db-day-btn" data-day="friday">
+            <span class="db-day-btn-short">Fri</span>
+            <span class="db-day-btn-full">Friday</span>
+          </button>
+          <button class="db-day-btn" data-day="saturday">
+            <span class="db-day-btn-short">Sat</span>
+            <span class="db-day-btn-full">Saturday</span>
+          </button>
+          <button class="db-day-btn" data-day="sunday">
+            <span class="db-day-btn-short">Sun</span>
+            <span class="db-day-btn-full">Sunday</span>
+          </button>
+        </div>
+
+        <!-- Day View (rendered by JS) -->
+        <div class="db-day-view" id="dayView" data-animate="fade-up" data-delay="200">
+          <!-- Content injected by dashboard.js -->
+        </div>
+
+        <!-- Goals List -->
+        <div class="db-section-block" data-animate="fade-up" data-delay="300">
+          <h2 class="db-section-title"><i class="fa-solid fa-bullseye"></i> My Goals</h2>
+          <div class="db-goals-list" id="goalsList">
+            <!-- Goals rendered by JS -->
+          </div>
+          <div class="db-goal-actions">
+            <button class="btn btn-primary" id="addGoalBtn"><i class="fa-solid fa-plus"></i> Add New Goal</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ============================================================
+           PANEL 3: INSTRUCTORS
+           ============================================================ -->
+      <section class="db-panel" id="panel-instructors">
+
+        <div class="db-panel-header" data-animate="fade-up">
+          <h1><i class="fa-solid fa-chalkboard-user"></i> Our <span class="highlight">Instructors</span></h1>
+          <p>Find the right trainer to guide your fitness journey.</p>
+        </div>
+
+        <!-- Search / Filter -->
+        <div class="db-search-bar" data-animate="fade-up" data-delay="100">
+          <div class="db-search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="instructorSearch" placeholder="Search by name or expertise..." class="db-search-input" />
+          </div>
+          <select id="instructorFilter" class="db-select">
+            <option value="all">All Specializations</option>
+            <option value="strength">Strength Training</option>
+            <option value="cardio">Cardio &amp; HIIT</option>
+            <option value="yoga">Yoga &amp; Flexibility</option>
+            <option value="nutrition">Nutrition &amp; Weight Loss</option>
+          </select>
+        </div>
+
+        <!-- Instructor Cards -->
+        <div class="db-instructor-grid" data-animate="fade-up" data-delay="200">
+
+          <div class="db-instructor-card" data-name="marco reyes" data-expertise="strength">
+            <div class="db-instructor-avatar">MR</div>
+            <div class="db-instructor-info">
+              <h3>Coach Marco Reyes</h3>
+              <span class="db-instructor-tag">Strength Training</span>
+              <p class="db-instructor-bio">Specializes in powerlifting and hypertrophy programs. Helps clients build solid foundations through progressive overload techniques.</p>
+              <div class="db-instructor-stats">
+                <div><i class="fa-solid fa-briefcase"></i> <strong>8</strong> yrs exp.</div>
+                <div><i class="fa-solid fa-users"></i> <strong>120</strong> clients</div>
+                <div><i class="fa-solid fa-star"></i> <strong>4.9</strong>/5</div>
+              </div>
+              <button class="btn btn-primary-sm db-book-btn">Book Session</button>
+            </div>
+          </div>
+
+          <div class="db-instructor-card" data-name="rina santos" data-expertise="cardio">
+            <div class="db-instructor-avatar">RS</div>
+            <div class="db-instructor-info">
+              <h3>Coach Rina Santos</h3>
+              <span class="db-instructor-tag">Cardio &amp; HIIT</span>
+              <p class="db-instructor-bio">High-energy coach who designs intense cardio circuits and HIIT sessions tailored to maximize calorie burn and stamina.</p>
+              <div class="db-instructor-stats">
+                <div><i class="fa-solid fa-briefcase"></i> <strong>6</strong> yrs exp.</div>
+                <div><i class="fa-solid fa-users"></i> <strong>95</strong> clients</div>
+                <div><i class="fa-solid fa-star"></i> <strong>4.8</strong>/5</div>
+              </div>
+              <button class="btn btn-primary-sm db-book-btn">Book Session</button>
+            </div>
+          </div>
+
+          <div class="db-instructor-card" data-name="jd villanueva" data-expertise="strength">
+            <div class="db-instructor-avatar">JD</div>
+            <div class="db-instructor-info">
+              <h3>Coach JD Villanueva</h3>
+              <span class="db-instructor-tag">Strength Training</span>
+              <p class="db-instructor-bio">Former competitive bodybuilder who uses evidence-based training methods. Focuses on form, technique, and injury prevention.</p>
+              <div class="db-instructor-stats">
+                <div><i class="fa-solid fa-briefcase"></i> <strong>10</strong> yrs exp.</div>
+                <div><i class="fa-solid fa-users"></i> <strong>200</strong> clients</div>
+                <div><i class="fa-solid fa-star"></i> <strong>4.9</strong>/5</div>
+              </div>
+              <button class="btn btn-primary-sm db-book-btn">Book Session</button>
+            </div>
+          </div>
+
+          <div class="db-instructor-card" data-name="aya nakamura" data-expertise="yoga">
+            <div class="db-instructor-avatar">AN</div>
+            <div class="db-instructor-info">
+              <h3>Coach Aya Nakamura</h3>
+              <span class="db-instructor-tag">Yoga &amp; Flexibility</span>
+              <p class="db-instructor-bio">Certified yoga instructor with a background in physical therapy. Helps clients improve mobility, balance, and mental clarity.</p>
+              <div class="db-instructor-stats">
+                <div><i class="fa-solid fa-briefcase"></i> <strong>7</strong> yrs exp.</div>
+                <div><i class="fa-solid fa-users"></i> <strong>85</strong> clients</div>
+                <div><i class="fa-solid fa-star"></i> <strong>4.7</strong>/5</div>
+              </div>
+              <button class="btn btn-primary-sm db-book-btn">Book Session</button>
+            </div>
+          </div>
+
+          <div class="db-instructor-card" data-name="carlos dela cruz" data-expertise="nutrition">
+            <div class="db-instructor-avatar">CD</div>
+            <div class="db-instructor-info">
+              <h3>Coach Carlos Dela Cruz</h3>
+              <span class="db-instructor-tag">Nutrition &amp; Weight Loss</span>
+              <p class="db-instructor-bio">Certified nutritionist and fitness coach. Creates personalized meal plans and workout strategies for sustainable weight loss.</p>
+              <div class="db-instructor-stats">
+                <div><i class="fa-solid fa-briefcase"></i> <strong>5</strong> yrs exp.</div>
+                <div><i class="fa-solid fa-users"></i> <strong>70</strong> clients</div>
+                <div><i class="fa-solid fa-star"></i> <strong>4.8</strong>/5</div>
+              </div>
+              <button class="btn btn-primary-sm db-book-btn">Book Session</button>
+            </div>
+          </div>
+
+          <div class="db-instructor-card" data-name="sam torres" data-expertise="cardio">
+            <div class="db-instructor-avatar">ST</div>
+            <div class="db-instructor-info">
+              <h3>Coach Sam Torres</h3>
+              <span class="db-instructor-tag">Cardio &amp; HIIT</span>
+              <p class="db-instructor-bio">Marathon runner and endurance specialist. Designs progressive running programs and high-intensity interval training regimens.</p>
+              <div class="db-instructor-stats">
+                <div><i class="fa-solid fa-briefcase"></i> <strong>9</strong> yrs exp.</div>
+                <div><i class="fa-solid fa-users"></i> <strong>150</strong> clients</div>
+                <div><i class="fa-solid fa-star"></i> <strong>4.9</strong>/5</div>
+              </div>
+              <button class="btn btn-primary-sm db-book-btn">Book Session</button>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ============================================================
+           PANEL 4: MEMBERSHIP
+           ============================================================ -->
+      <section class="db-panel" id="panel-membership">
+
+        <div class="db-panel-header" data-animate="fade-up">
+          <h1><i class="fa-solid fa-id-card"></i> Your <span class="highlight">Membership</span></h1>
+          <p>Manage your current membership and explore other plans.</p>
+        </div>
+
+        <!-- Current Plan Banner -->
+        <div class="db-current-plan" data-animate="fade-up" data-delay="100">
+          <div class="db-current-plan-info">
+            <span class="db-plan-badge">Current Plan</span>
+            <h3>Pro Membership</h3>
+            <p>All gym &amp; class access, personal trainer, personalized plans, and more.</p>
+            <span class="db-plan-renew"><i class="fa-regular fa-clock"></i> Renews on March 12, 2026</span>
+          </div>
+          <div class="db-current-plan-price">
+            <span class="db-price-amount">₱4,999</span>
+            <span class="db-price-period">/month</span>
+          </div>
+        </div>
+
+        <!-- Plan Cards -->
+        <div class="db-plans-grid" data-animate="fade-up" data-delay="200">
+
+          <!-- Starter -->
+          <div class="db-plan-card" data-plan="starter">
+            <div class="db-plan-header">
+              <h3>Starter</h3>
+              <div class="db-plan-price">₱500<span>/mo</span></div>
+            </div>
+            <ul class="db-plan-features">
+              <li><i class="fa-solid fa-check"></i> Full gym access</li>
+              <li><i class="fa-solid fa-check"></i> Basic workout routines</li>
+              <li><i class="fa-solid fa-check"></i> Locker room access</li>
+              <li><i class="fa-solid fa-check"></i> Free fitness assessment</li>
+            </ul>
+            <button class="btn btn-outline btn-full db-choose-plan">Choose Starter</button>
+          </div>
+
+          <!-- Active -->
+          <div class="db-plan-card" data-plan="active">
+            <div class="db-plan-header">
+              <h3>Active</h3>
+              <div class="db-plan-price">₱2,999<span>/mo</span></div>
+            </div>
+            <ul class="db-plan-features">
+              <li><i class="fa-solid fa-check"></i> Full gym access</li>
+              <li><i class="fa-solid fa-check"></i> Group fitness classes</li>
+              <li><i class="fa-solid fa-check"></i> Weekly workout planning</li>
+              <li><i class="fa-solid fa-check"></i> Nutrition guidelines</li>
+              <li><i class="fa-solid fa-check"></i> Progress tracking</li>
+            </ul>
+            <button class="btn btn-outline btn-full db-choose-plan">Choose Active</button>
+          </div>
+
+          <!-- Pro -->
+          <div class="db-plan-card current" data-plan="pro">
+            <div class="db-plan-active-badge">Your Plan</div>
+            <div class="db-plan-header">
+              <h3>Pro</h3>
+              <div class="db-plan-price">₱4,999<span>/mo</span></div>
+            </div>
+            <ul class="db-plan-features">
+              <li><i class="fa-solid fa-check"></i> All gym &amp; class access</li>
+              <li><i class="fa-solid fa-check"></i> Personal trainer support</li>
+              <li><i class="fa-solid fa-check"></i> Personalized programs</li>
+              <li><i class="fa-solid fa-check"></i> Diet &amp; meal planning</li>
+              <li><i class="fa-solid fa-check"></i> Priority booking</li>
+              <li><i class="fa-solid fa-check"></i> Monthly body analysis</li>
+            </ul>
+            <button class="btn btn-primary btn-full db-renew-btn" data-goto="payment">Renew Now</button>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ============================================================
+           PANEL 5: PAYMENT
+           ============================================================ -->
+      <section class="db-panel" id="panel-payment">
+
+        <div class="db-panel-header" data-animate="fade-up">
+          <h1><i class="fa-solid fa-credit-card"></i> Secure <span class="highlight">Payment</span></h1>
+          <p>Complete your membership purchase safely and quickly.</p>
+        </div>
+
+        <div class="db-payment-layout" data-animate="fade-up" data-delay="100">
+
+          <!-- Left: Billing & Payment -->
+          <div class="db-payment-left">
+
+            <!-- Billing Info -->
+            <div class="db-payment-block">
+              <h3><i class="fa-solid fa-user"></i> Billing Information</h3>
+              <div class="form-group">
+                <label for="billingName">Full Name</label>
+                <input type="text" id="billingName" placeholder="Alex Johnson" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="billingEmail">Email Address</label>
+                  <input type="email" id="billingEmail" placeholder="alex@email.com" />
+                </div>
+                <div class="form-group">
+                  <label for="billingPhone">Phone Number</label>
+                  <input type="tel" id="billingPhone" placeholder="+63 912 345 6789" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="db-payment-block">
+              <h3><i class="fa-solid fa-wallet"></i> Payment Method</h3>
+
+              <div class="db-pay-tabs">
+                <button class="db-pay-tab active" data-method="card">
+                  <i class="fa-solid fa-credit-card"></i> Card
+                </button>
+                <button class="db-pay-tab" data-method="gcash">
+                  <i class="fa-solid fa-mobile-screen-button"></i> GCash
+                </button>
+                <button class="db-pay-tab" data-method="maya">
+                  <i class="fa-solid fa-mobile-screen-button"></i> Maya
+                </button>
+              </div>
+
+              <!-- Card Form -->
+              <div class="db-pay-form active" id="payForm-card">
+                <div class="form-group">
+                  <label for="cardName">Cardholder Name</label>
+                  <input type="text" id="cardName" placeholder="Name on card" />
+                </div>
+                <div class="form-group">
+                  <label for="cardNumber">Card Number</label>
+                  <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="cardExpiry">Expiration Date</label>
+                    <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cardCvv">CVV</label>
+                    <input type="text" id="cardCvv" placeholder="123" maxlength="4" />
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-full db-pay-now-btn">
+                  <i class="fa-solid fa-lock"></i> Pay Now
+                </button>
+              </div>
+
+              <!-- GCash Form -->
+              <div class="db-pay-form" id="payForm-gcash">
+                <div class="form-group">
+                  <label for="gcashNumber">GCash Number</label>
+                  <input type="tel" id="gcashNumber" placeholder="09XX XXX XXXX" />
+                </div>
+                <button class="btn btn-primary btn-full db-pay-now-btn">
+                  <i class="fa-solid fa-lock"></i> Pay Now
+                </button>
+              </div>
+
+              <!-- Maya Form -->
+              <div class="db-pay-form" id="payForm-maya">
+                <div class="form-group">
+                  <label for="mayaNumber">Maya Number</label>
+                  <input type="tel" id="mayaNumber" placeholder="09XX XXX XXXX" />
+                </div>
+                <button class="btn btn-primary btn-full db-pay-now-btn">
+                  <i class="fa-solid fa-lock"></i> Pay Now
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right: Order Summary -->
+          <div class="db-payment-right">
+            <div class="db-order-summary">
+              <h3><i class="fa-solid fa-receipt"></i> Order Summary</h3>
+              <div class="db-order-row">
+                <span>Membership Plan</span>
+                <span class="db-order-val" id="orderPlan">Pro</span>
+              </div>
+              <div class="db-order-row">
+                <span>Billing Cycle</span>
+                <span class="db-order-val">Monthly</span>
+              </div>
+              <div class="db-order-row">
+                <span>Plan Price</span>
+                <span class="db-order-val" id="orderPrice">₱4,999.00</span>
+              </div>
+              <div class="db-order-row">
+                <span>Access Level</span>
+                <span class="db-order-val">Full Access</span>
+              </div>
+              <div class="db-order-divider"></div>
+              <div class="db-order-row db-order-total">
+                <span>Total Due</span>
+                <span class="db-order-val" id="orderTotal">₱4,999.00</span>
+              </div>
+              <div class="db-order-secure">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Your payment is encrypted and secure.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main><!-- /.db-main -->
+
+  </div><!-- /.db-layout -->
+
+  <!-- ========== MODAL: Session Details ========== -->
+  <div class="db-modal-overlay" id="sessionModal">
+    <div class="db-modal">
+      <button class="db-modal-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="modalTitle">Session Details</h3>
+      <div class="db-modal-body" id="modalBody">
+        <p>Details about your upcoming session will appear here.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: Goal Form (Add / Edit) ========== -->
+  <div class="db-modal-overlay" id="goalModal">
+    <div class="db-modal">
+      <button class="db-modal-close" id="closeGoalModal"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="goalModalTitle">Add New Goal</h3>
+      <div class="db-modal-body">
+        <input type="hidden" id="goalEditId" value="" />
+        <div class="form-group">
+          <label for="goalName">Goal Name</label>
+          <input type="text" id="goalName" placeholder="e.g., Lose 5kg in 2 months" />
+        </div>
+        <div class="form-group">
+          <label for="goalType">Goal Type</label>
+          <select id="goalType" class="db-select db-select-full">
+            <option value="weight-loss">Weight Loss</option>
+            <option value="muscle-gain">Muscle Gain</option>
+            <option value="strength">Strength Training</option>
+            <option value="endurance">Endurance</option>
+            <option value="flexibility">Flexibility</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="goalTarget">Target / Reps / Description</label>
+          <input type="text" id="goalTarget" placeholder="e.g., 5kg, 100 reps, run 5km" />
+        </div>
+        <div class="form-group">
+          <label for="goalDeadline">Target Date</label>
+          <input type="date" id="goalDeadline" />
+        </div>
+        <button class="btn btn-primary btn-full" id="saveGoalBtn">Save Goal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: Confirm Remove Goal ========== -->
+  <div class="db-modal-overlay" id="removeGoalModal">
+    <div class="db-modal">
+      <button class="db-modal-close" id="closeRemoveGoalModal"><i class="fa-solid fa-xmark"></i></button>
+      <h3>Remove Goal</h3>
+      <div class="db-modal-body">
+        <p>Are you sure you want to remove this goal? This action cannot be undone.</p>
+        <input type="hidden" id="removeGoalId" value="" />
+        <div class="db-modal-actions">
+          <button class="btn btn-outline" id="cancelRemoveGoal">Cancel</button>
+          <button class="btn btn-primary db-btn-danger-fill" id="confirmRemoveGoal"><i class="fa-solid fa-trash"></i> Remove</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: Book Instructor ========== -->
+  <div class="db-modal-overlay" id="bookModal">
+    <div class="db-modal">
+      <button class="db-modal-close" id="closeBookModal"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="bookModalTitle">Book Session</h3>
+      <div class="db-modal-body">
+        <div class="form-group">
+          <label for="bookDate">Preferred Date</label>
+          <input type="date" id="bookDate" />
+        </div>
+        <div class="form-group">
+          <label for="bookTime">Preferred Time</label>
+          <select id="bookTime" class="db-select db-select-full">
+            <option value="6:00 AM">6:00 AM</option>
+            <option value="7:00 AM">7:00 AM</option>
+            <option value="8:00 AM" selected>8:00 AM</option>
+            <option value="9:00 AM">9:00 AM</option>
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="2:00 PM">2:00 PM</option>
+            <option value="3:00 PM">3:00 PM</option>
+            <option value="4:00 PM">4:00 PM</option>
+            <option value="5:00 PM">5:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bookLocation">Location</label>
+          <select id="bookLocation" class="db-select db-select-full">
+            <option value="Main Training Floor">Main Training Floor</option>
+            <option value="Weight Room">Weight Room</option>
+            <option value="Cardio Zone">Cardio Zone</option>
+            <option value="Yoga Studio">Yoga Studio</option>
+            <option value="Functional Training Area">Functional Training Area</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bookMessage">Message (optional)</label>
+          <textarea id="bookMessage" rows="3" class="db-textarea" placeholder="Any specific goals or notes for this session..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" id="confirmBookBtn"><i class="fa-solid fa-calendar-check"></i> Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/script.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
